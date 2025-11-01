@@ -1,343 +1,424 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>MIDTERM REQUIREMENT — Niña Khim B. Albento (BS Psychology 2B)</title>
-
-  <!-- Tailwind CDN + fonts -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root{
-      --bg:#070707;
-      --panel:#121212;
-      --muted:#9aa0a6;
-      --gold:#ffd24d;
-      --glass: rgba(255,255,255,0.03);
-    }
-    html,body{height:100%}
-    body{
-      margin:0;
-      background: linear-gradient(180deg,#040404 0%, #0b0b0c 100%);
-      color:#e6e6e6;
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-      display:flex;
-      justify-content:center;
-      padding:20px;
-    }
-    .mag{ width:100%; max-width:1200px; border-radius:12px; overflow:hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.75); background: linear-gradient(180deg,var(--panel), #0f0f10); border:1px solid rgba(255,255,255,0.02) }
-    header{ padding:28px 32px; border-bottom:1px solid rgba(255,255,255,0.04) }
-    .headline { font-family:'Playfair Display', serif; color:var(--gold); letter-spacing:0.6px }
-    .byline { color:var(--muted); margin-top:8px }
-    .subtle{ color: #bfc6cc }
-    .layout{ display:block; padding:20px }
-    .toc-item{ cursor:pointer; transition: all .16s ease; padding:10px; border-left:3px solid transparent; border-radius:8px; }
-    .toc-item:hover{ transform: translateX(6px); color:var(--gold); background: var(--glass) }
-    .active{ border-left:4px solid var(--gold); background: linear-gradient(90deg, rgba(255,210,77,0.03), transparent) }
-    .card { background: linear-gradient(180deg,#161616,#121212); border:1px solid rgba(255,255,255,0.02); border-radius:10px; padding:18px; }
-    .detail { border-left:4px solid var(--gold); padding-left:10px; margin-bottom:12px; color:#cfcfcf }
-    .loading { border:3px solid rgba(255,255,255,0.12); border-top:3px solid var(--gold); width:18px; height:18px; border-radius:50%; animation:spin 1s linear infinite; display:inline-block; vertical-align:middle }
-    @keyframes spin{ to { transform: rotate(360deg) } }
-    .content-scroll{ max-height:72vh; overflow:auto; padding:18px }
-    footer{ padding:14px 20px; border-top:1px solid rgba(255,255,255,0.02); color:var(--muted); font-size:13px; text-align:center }
-    code.inline{ background: rgba(255,255,255,0.03); padding:2px 6px; border-radius:6px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; font-size:13px }
-    @media (min-width:992px){
-      .layout{ display:grid; grid-template-columns: 300px 1fr; gap:24px; padding:22px }
-      header{ padding:34px 44px }
-      .content-scroll{ padding:26px }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychological Theories of Personality: Comprehensive Guide</title>
+    <!-- Load Tailwind CSS (Utility classes for styling) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom CSS Variables and Styling for a Dark, Scholarly Theme */
+        :root {
+            --color-bg-primary: #121212; /* Dark background */
+            --color-bg-secondary: #1e1e1e; /* Card background */
+            --color-text-primary: #e0e0e0; /* Light text */
+            --color-accent-gold: #FFD700; /* Gold/Brass Accent */
+            --color-accent-highlight: #4a4a4a; /* Subtle separator */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+        }
+        .magazine-container {
+            background-color: var(--color-bg-secondary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            max-width: 1200px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--color-accent-gold);
+        }
+        .toc-item {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        .toc-item:hover {
+            color: var(--color-accent-gold);
+            transform: translateX(4px);
+        }
+        /* Style for the currently selected theory in the TOC */
+        .active-theory {
+            border-left: 5px solid var(--color-accent-gold) !important;
+            padding-left: 1rem;
+            color: var(--color-text-primary);
+            background-color: #2a2a2a;
+        }
+        .interactive-card {
+            background-color: #2a2a2a;
+            border: 1px solid var(--color-accent-highlight);
+        }
+        .detail-point {
+            border-left: 4px solid var(--color-accent-gold);
+            padding-left: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        /* Custom scrollbar for content area */
+        .content-area::-webkit-scrollbar {
+            width: 8px;
+        }
+        .content-area::-webkit-scrollbar-thumb {
+            background-color: var(--color-accent-gold);
+            border-radius: 10px;
+        }
+    </style>
 </head>
-<body>
-  <div class="mag" role="application" aria-label="E-magazine: Midterm Requirement">
-    <header>
-      <div class="flex items-start justify-between">
-        <div>
-          <h1 class="headline text-2xl md:text-3xl font-extrabold">MIDTERM REQUIREMENT IN THEORIES OF PERSONALITY</h1>
-          <div class="byline text-sm md:text-base">
-            <div><strong>by Niña Khim B. Albento</strong></div>
-            <div><strong>BS Psychology 2B</strong></div>
-          </div>
-          <div class="text-sm text-gray-400 mt-3">Short, focused chapters — Freud → Jung → Adler → Horney → Fromm. Click a chapter on the left to open it. Keyboard shortcuts: press <strong>1–5</strong>.</div>
+<body class="p-4 md:p-8 flex justify-center">
+
+    <div id="app" class="magazine-container rounded-xl w-full p-4 md:p-10">
+
+        <!-- Header and Main Title -->
+        <header class="text-center mb-10 pb-5 border-b border-gray-700">
+            <h1 class="text-4xl md:text-6xl section-title font-extrabold leading-tight">Theories of Personality: A Comprehensive Academic Guide</h1>
+            <p class="text-lg text-gray-400 mt-2">In-depth exploration of the founding pioneers of psychodynamic and humanistic thought.</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="flex flex-col lg:flex-row gap-8">
+
+            <!-- Left Sidebar: Table of Contents (TOC) -->
+            <aside class="lg:w-1/4 p-4 rounded-lg interactive-card h-fit sticky top-0">
+                <h2 class="text-2xl font-bold section-title mb-4">Theorists & Frameworks</h2>
+                <nav id="toc-menu">
+                    <!-- TOC items will be populated by JS -->
+                </nav>
+            </aside>
+
+            <!-- Right Content Area: The Magazine Pages -->
+            <main class="lg:w-3/4 content-area max-h-[80vh] overflow-y-auto">
+                <div id="theory-content">
+                    <!-- Default Landing Page -->
+                    <div id="landing-page" class="p-6">
+                        <h2 class="text-3xl section-title font-bold mb-4">Welcome to the Psyche Explorer</h2>
+                        <p class="text-lg mb-6 text-gray-300">This academic guide provides a detailed look into five core personality theories. Select a theorist from the left menu to access:</p>
+                        <ul class="list-disc list-inside space-y-3 ml-4 text-gray-300">
+                            <li>Detailed Explanations of the core concepts, development, and psychopathology.</li>
+                            <li>Interactive Concept Cards to simplify complex ideas.</li>
+                            <li>Concept of Humanity Summaries for each theorist.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Content for selected theory will be injected here -->
+                </div>
+            </main>
         </div>
-        <div class="text-right">
-          <div class="text-xs text-gray-400">Prepared for: Midterm submission</div>
-          <div class="text-xs text-gray-500 mt-2">Single-file — GitHub Pages ready</div>
-        </div>
-      </div>
-    </header>
 
-    <div class="layout">
-      <!-- TOC -->
-      <aside style="padding:16px">
-        <div class="card">
-          <h3 class="text-lg font-semibold" style="color:var(--gold)">Chapters</h3>
-          <nav id="toc" class="mt-3 space-y-1 text-sm text-gray-300" aria-label="Table of contents">
-            <!-- JS populates -->
-          </nav>
-
-          <div class="mt-6 text-xs text-gray-400">
-            <div class="font-medium">Interactive tools</div>
-            <div class="mt-1">Quick Summary &amp; Modern Scenario are available — they show a note if no Gemini key is set.</div>
-            <div class="mt-3 text-xs text-amber-300">Tip: open chapter by hash (#freud, #jung, #adler, #horney, #fromm)</div>
-          </div>
-        </div>
-      </aside>
-
-      <!-- Content -->
-      <main style="padding:0 10px;">
-        <div class="card content-scroll" id="content" tabindex="0" aria-live="polite">
-          <!-- landing -->
-          <div id="landing">
-            <h2 class="text-xl font-semibold" style="color:var(--gold)">Welcome</h2>
-            <p class="text-gray-300 mt-3">This e-mag lays out concise yet detailed notes for five major personality theories. Each chapter includes: a clear core idea, key constructs, brief development/implication notes, and two interactive tools (Quick Summary & Modern Scenario).</p>
-
-            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="card">
-                <h4 class="font-semibold">How to use</h4>
-                <ul class="text-sm text-gray-300 mt-2 space-y-1">
-                  <li>Click a chapter on the left to open its page.</li>
-                  <li>Press keys <code class="inline">1</code> through <code class="inline">5</code> to jump to chapters.</li>
-                  <li>Deep-link chapters with <code class="inline">#freud</code>, <code class="inline">#jung</code>, etc.</li>
-                </ul>
-              </div>
-
-              <div class="card">
-                <h4 class="font-semibold">Order</h4>
-                <ol class="text-sm text-gray-300 mt-2 ml-4 list-decimal">
-                  <li>FREUD</li>
-                  <li>JUNG</li>
-                  <li>ADLER</li>
-                  <li>HORNEY</li>
-                  <li>FROMM</li>
-                </ol>
-              </div>
-            </div>
-
-            <div class="mt-6 text-sm text-gray-400">When you’re ready, copy this file to <strong>index.html</strong> in your <code class="inline">yourusername.github.io</code> repo and enable Pages (branch = main / root).</div>
-          </div>
-        </div>
-      </main>
     </div>
 
-    <footer>
-      <div>Prepared by Niña Khim B. Albento · BS Psychology 2B</div>
-      <div class="mt-1 text-xs">To enable AI buttons locally, set your Gemini key inside the script variable <code class="inline">GEMINI_KEY</code>. Keep keys out of public repos.</div>
-    </footer>
-  </div>
+    <script>
+        // --- E-MAGAZINE DATA (Detailed Content) ---
+        const theories = [
+            {
+                id: 'freud',
+                name: 'Sigmund Freud',
+                theory: 'Psychoanalytic Theory',
+                content: `
+                    <h2 class="text-4xl section-title font-bold mb-6">Sigmund Freud: Psychoanalytic Theory</h2>
+                    <p class="mb-4 text-gray-300">Freud's theory is built upon the foundation of unconscious motives, conflicts, and early childhood experiences as the primary forces shaping personality. It is a deterministic model where the conflict between primal drives and societal norms defines the individual.</p>
 
-  <script type="module">
-    // -------------------------
-    // CONFIG: Gemini LLM (optional)
-    // -------------------------
-    // For local testing only: add your Gemini API key here if you want Quick Summary / Modern Scenario to call the model.
-    // WARNING: Do NOT commit your API key to a public repository.
-    let GEMINI_KEY = ""; // <-- put your key here locally (optional)
-    let GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=" + GEMINI_KEY;
+                    <h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Structural Model of Personality (Id, Ego, Superego)</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="interactive-card p-4 rounded-md">
+                            <h4 class="font-bold text-red-400 text-xl mb-2">Id (The Primal)</h4>
+                            <p class="text-sm text-gray-400 detail-point">Operates on the Pleasure Principle. It seeks immediate gratification for all needs, wishes, urges, and demands, without regard for reality or morality.</p>
+                        </div>
+                        <div class="interactive-card p-4 rounded-md">
+                            <h4 class="font-bold text-blue-400 text-xl mb-2">Ego (The Mediator)</h4>
+                            <p class="text-sm text-gray-400 detail-point">Operates on the Reality Principle. The ego is the rational part of the mind that mediates the unrealistic demands of the Id and the controlling dictates of the Superego.</p>
+                        </div>
+                        <div class="interactive-card p-4 rounded-md">
+                            <h4 class="font-bold text-green-400 text-xl mb-2">Superego (The Moral)</h4>
+                            <p class="text-sm text-gray-400 detail-point">Operates on the Idealistic Principle. It is the moral arm of the personality, internalizing parental and societal standards, becoming the source of conscience and guilt.</p>
+                        </div>
+                    </div>
 
-    // -------------------------
-    // Chapter data (short but detailed)
-    // -------------------------
-    const chapters = [
-      {
-        id: "freud",
-        title: "Sigmund Freud — Psychoanalytic Theory",
-        short: "Unconscious drives, early psychosexual development, and intrapsychic conflict (Id, Ego, Superego) shape personality.",
-        content: `
-          <h2 style="color:var(--gold)" class="text-xl font-semibold">Sigmund Freud</h2>
-          <p class="text-gray-300 mt-2">Core idea: personality is shaped by unconscious motives and early childhood; intrapsychic conflict among Id (instincts), Ego (reality), and Superego (morality) explains anxiety and symptom formation.</p>
+                    <h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Psychosexual Stages of Development</h3>
+                    <p class="text-gray-300 mb-4">Personality is largely formed by the age of five, as the libido (sexual energy) fixates on different erogenous zones.</p>
 
-          <h3 class="mt-4 font-semibold">Key constructs</h3>
-          <div class="mt-2">
-            <div class="detail"><strong>Id:</strong> raw drives, pleasure principle.</div>
-            <div class="detail"><strong>Ego:</strong> mediator, reality principle; defense mechanisms.</div>
-            <div class="detail"><strong>Superego:</strong> internalized moral standards; conscience.</div>
-            <div class="detail"><strong>Defense mechanisms:</strong> repression, denial, projection, sublimation, etc.</div>
-          </div>
+                    <div class="space-y-4 text-gray-300">
+                        <div class="detail-point">
+                            <p class="font-bold text-yellow-400">Oral Stage (Birth–1 Year):</p>
+                            <p>Erogenous zone is the mouth. Conflict centers on feeding and weaning. Fixation can lead to oral character traits like overeating, smoking, or excessive dependence.</p>
+                        </div>
+                        <div class="detail-point">
+                            <p class="font-bold text-yellow-400">Anal Stage (1–3 Years):</p>
+                            <p>Erogenous zone is the anus. Focus on toilet training and controlling bodily functions. Fixation leads to the anal character: orderliness, stinginess, and obstinacy.</p>
+                        </div>
+                        <div class="detail-point">
+                            <p class="font-bold text-yellow-400">Phallic Stage (3–6 Years):</p>
+                            <p>Genitals become the leading erogenous zone. This stage includes the Male Oedipus complex and the Female Oedipus (Electra) complex. The resolution of this stage, often through castration anxiety in males, is crucial for superego formation.</p>
+                        </div>
+                        <div class="detail-point">
+                            <p class="font-bold text-yellow-400">Latency Period (6–12 Years):</p>
+                            <p>Sexual impulses are repressed. Libido is redirected to non-sexual pursuits like school, friendships, and cultural activities.</p>
+                        </div>
+                        <div class="detail-point">
+                            <p class="font-bold text-yellow-400">Genital Period (Puberty Onward):</p>
+                            <p>Reawakening of sexual aims and focus on mature, reciprocal relationships and reproduction. The libido is directed outward.</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Concept of Humanity</h3>
+                    <ul class="list-disc list-inside ml-4 text-gray-300 space-y-2">
+                        <li>Deterministic: Behavior is fundamentally ruled by unconscious drives.</li>
+                        <li>Pessimistic: Humans are in constant inner conflict between the Id and the Superego, mediated by the Ego.</li>
+                        <li>Past-Driven (Causality): Childhood experiences determine adult personality.</li>
+                        <li>Biological Focus: Instincts, primarily sex and aggression, are the core drivers of behavior.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'jung',
+                name: 'Carl Jung',
+                theory: 'Analytical Psychology',
+                content: `
+                    <h2 class="text-4xl section-title font-bold mb-6">Carl Jung: Analytical Psychology</h2>
+                    <p class="mb-4 text-gray-300">Jung's theory moved beyond Freud's singular focus on sex and aggression, emphasizing a deeper, shared unconscious and a person's striving toward wholeness (Individuation). This process is driven by innate, inherited elements called Archetypes.</p>
 
-          <h3 class="mt-4 font-semibold">Development</h3>
-          <p class="text-gray-300 mt-2">Psychosexual stages (oral, anal, phallic, latency, genital). Fixations and early relational patterns influence adult character and psychopathology.</p>
+                    <h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">The Structure of the Psyche</h3>
+                    <div class="space-y-4 text-gray-300">
+                        <div class="detail-point">
+                            <p class="font-bold text-blue-400">Personal Unconscious:</p>
+                            <p>Contains repressed thoughts, forgotten experiences, and material that was once conscious. These form complexes, emotionally-toned ideas grouped around a central element.</p>
+                        </div>
+                        <div class="detail-point">
+                            <p class="font-bold text-blue-400">Collective Unconscious:</p>
+                            <p>The deepest, most inaccessible layer of the psyche. It contains highly developed, inherited tendencies to react to the world in a particular way. This is the reservoir of the Archetypes.</p>
+                        </div>
+                    </div>
 
-          <h3 class="mt-4 font-semibold">Implications</h3>
-          <ul class="text-gray-300 mt-2 ml-4 list-disc">
-            <li>Clinical focus on early experience, symbolic meaning, and defense patterns.</li>
-            <li>Methods: dream analysis, free association, interpretation.</li>
-            <li>Explains symptoms as expressions of unresolved conflict.</li>
-          </ul>
+                    <h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Key Archetypes</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="interactive-card p-4 rounded-md">
+                            <h4 class="font-bold text-yellow-400 text-xl mb-2">Persona (The Mask)</h4>
+                            <p class="text-sm text-gray-400 detail-point">The side of personality we show to the world; the mask designed to make a favorable impression and conceal the true self. Over-identification leads to superficiality.</p>
+                        </div>
+                        <div class="interactive-card p-4 rounded-md">
+                            <h4 class="font-bold text-yellow-400 text-xl mb-2">Shadow (The Dark Side)</h4>
+                            <p class="text-sm text-gray-400 detail-point">The dark, immoral, and unpleasant side of personality. Repressed qualities that the individual refuses to acknowledge, which often get projected onto others.</p>
+                        </div>
+                        <div class="interactive-card p-4 rounded-md">
+                            <h4 class="font-bold text-yellow-400 text-xl mb-2">Anima and Animus</h4>
+                            <p class="text-sm text-gray-400 detail-point">The feminine side in men (Anima) and the masculine side in women (Animus). Integration of these counter-sexual elements is essential for individuation.</p>
+                        </div>
+                        <div class="interactive-card p-4 rounded-md">
+                            <h4 class="font-bold text-yellow-400 text-xl mb-2">Self (Wholeness)</h4>
+                            <p class="text-sm text-gray-400 detail-point">The ultimate archetype. It is the drive toward coherence and the unification of all aspects of the unconscious and conscious mind. This realization process is called Individuation.</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Concept of Humanity (Life as the Journey of the Sun)</h3>
+                    <ul class="list-disc list-inside ml-4 text-gray-300 space-y-2">
+                        <li>More Free Choice: Jung allowed for more conscious choice in navigating life's path.</li>
+                        <li>Optimistic: Optimistic about human growth and the possibility of Individuation.</li>
+                        <li>Goal-Driven (Teleology): Behavior is shaped by future wholeness, not just past trauma.</li>
+                        <li>Balanced: Both biology and culture/spirit matter, recognizing the deep impact of the collective unconscious on the individual.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'adler',
+                name: 'Alfred Adler',
+                theory: 'Individual Psychology',
+                content: `
+                    <h2 class="text-4xl section-title font-bold mb-6">Alfred Adler: Individual Psychology</h2>
+                    <p class="mb-4 text-gray-300">Adler's theory views the human being as an indivisible whole (hence "Individual Psychology"). The primary motivator is the striving for superiority or perfection, which originates from universal feelings of inferiority.</p>
 
-          <div class="mt-5 border-t border-gray-800 pt-4 flex items-center gap-3">
-            <button id="freud-summary-btn" class="px-3 py-2 rounded bg-amber-500 text-black text-sm font-semibold">Quick Summary</button>
-            <button id="freud-scenario-btn" class="px-3 py-2 rounded border border-amber-500 text-amber-300 text-sm">Modern Scenario</button>
-            <div id="freud-output" class="text-sm text-gray-300 ml-3"></div>
-          </div>
-        `
-      },
+                    <h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Core Tenets of Adlerian Thought</h3>
+                    
+                    <div class="space-y-4 text-gray-300">
+                        <div class="detail-point">
+                            <p class="font-bold text-green-400">Inferiority Feelings:</p>
+                            <p>Not a sign of weakness, but the source of all human striving. We are all born weak and dependent, and this leads to innate feelings of inferiority that push us toward improvement.</p>
+                        </div>
+                        <div class="detail-point">
+                            <p class="font-bold text-green-400">Fictional Finalism:</p>
+                            <p>Our behavior is guided by a future goal—an image of what we want to be (the Final Goal). This goal is often unattainable or "fictional," but it unifies our personality and is the ultimate source of our striving for superiority.</p>
+                        </div>
+                        <div class="detail-point">
+                            <p class="font-bold text-green-400">Social Interest (<span class="italic">Gemeinschaftsgefühl</span>):</p>
+                            <p>The value of concern for others and the community. This is the measure of psychological health; healthy individuals strive for superiority while contributing to the common good.</p>
+                        </div>
+                        <div class="detail-point">
+                            <p class="font-bold text-green-400">Style of Life:</p>
+                            <p>The unique pattern of characteristics, behaviors, and habits used by an individual to pursue their specific goal of superiority. It is formed by the age of 4 or 5.</p>
+                        </div>
+                        <div class="detail-point">
+                            <p class="font-bold text-green-400">Early Memories:</p>
+                            <p>Adler used a person's earliest memories, whether real or fictional, as windows into their guiding life attitudes, especially how they face challenges. They are clues to the Style of Life.</p>
+                        </div>
+                    </div>
 
-      {
-        id: "jung",
-        title: "Carl Jung — Analytical Psychology",
-        short: "Collective unconscious and archetypes; individuation as the process of integrating unconscious contents with the ego.",
-        content: `
-          <h2 style="color:var(--gold)" class="text-xl font-semibold">Carl Jung</h2>
-          <p class="text-gray-300 mt-2">Core idea: beyond the personal unconscious is a collective unconscious of archetypes (Persona, Shadow, Anima/Animus, Self). Individuation is the lifelong process of integrating these parts toward wholeness.</p>
+                    <h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Adlerian Psychotherapy</h3>
+                    <p class="text-gray-300 mb-4">The goal is to increase Social Interest and help clients overcome feelings of inferiority by uncovering mistaken goals and reorienting them toward socially useful aims. The therapist acts as a collaborator.</p>
+                    
+                    <h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Concept of Humanity</h3>
+                    <ul class="list-disc list-inside ml-4 text-gray-300 space-y-2">
+                        <li>Optimistic: Views humans as capable of growth, improvement, and cooperation.</li>
+                        <li>Free Choice: Emphasized creative power—people are not passive products of heredity or environment.</li>
+                        <li>Conscious Orientation: Although unconscious processes exist, Adler argued that people are largely aware of their goals and lifestyle.</li>
+                        <li>Social Determinants: Social Interest is central; society and relationships are the keys to personality.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'horney',
+                name: 'Karen Horney',
+                theory: 'Psychoanalytic Social Psychology',
+                content: `
+                    <h2 class="text-4xl section-title font-bold mb-6">Karen Horney: Psychoanalytic Social Psychology</h2>
+                    <p class="mb-4 text-gray-300">Horney challenged Freud by arguing that culture and social relationships—not biology—are the primary shapers of personality. Neurosis stems from disturbed human relationships, particularly in childhood, leading to Basic Anxiety.</p>
 
-          <h3 class="mt-4 font-semibold">Key constructs</h3>
-          <div class="mt-2">
-            <div class="detail"><strong>Collective unconscious:</strong> inherited symbolic structures that recur across cultures.</div>
-            <div class="detail"><strong>Archetypes:</strong> Persona (mask), Shadow (hidden parts), Anima/Animus (contra-sexual inner images), Self (unity).</div>
-            <div class="detail"><strong>Types & functions:</strong> introversion/extraversion; sensing, thinking, feeling, intuition.</div>
-          </div>
+                    <h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Basic Anxiety and Neurotic Trends</h3>
+                    <p class="text-gray-300 mb-4">Basic Anxiety is the feeling of being isolated and helpless in a potentially hostile world. Neurotic individuals cope by compulsively adopting one of three trends:</p>
 
-          <h3 class="mt-4 font-semibold">Method & development</h3>
-          <p class="text-gray-300 mt-2">Dream analysis, active imagination, and mythic-symbolic interpretation facilitate individuation and integration of unconscious contents.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="interactive-card p-4 rounded-md">
+                            <h4 class="font-bold text-purple-400 text-xl mb-2">Moving Toward People (Compliance)</h4>
+                            <p class="text-sm text-gray-400 detail-point">A neurotic need for affection and approval. The compliant personality compulsively seeks a partner or friend to solve all their problems.</p>
+                                 </div>
+                        <div class="interactive-card p-4 rounded-md">
+                            <h4 class="font-bold text-purple-400 text-xl mb-2">Moving Against People (Aggression)</h4>
+                            <p class="text-sm text-gray-400 detail-point">A neurotic need for power, exploitation, and prestige. The aggressive personality views the world as a hostile place and strives to be the best and control others.</p>
+                        </div>
+                        <div class="interactive-card p-4 rounded-md">
+                            <h4 class="font-bold text-purple-400 text-xl mb-2">Moving Away from People (Detachment)</h4>
+                            <p class="text-sm text-gray-400 detail-point">A neurotic need for independence and self-sufficiency. The detached personality attempts to solve basic anxiety by maintaining emotional distance, denying their need for others.</p>
+                        </div>
+                    </div>
 
-          <h3 class="mt-4 font-semibold">Implications</h3>
-          <ul class="text-gray-300 mt-2 ml-4 list-disc">
-            <li>Explains recurring cultural motifs and mythic themes.</li>
-            <li>Useful in therapy focused on symbolism, creativity, and lifespan development.</li>
-            <li>Emphasizes balance and integration rather than only early trauma.</li>
-          </ul>
+                    <h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Other Key Neurotic Mechanisms</h3>
+                    <div class="space-y-4 text-gray-300">
+                        <div class="detail-point">
+                            <p class="font-bold text-purple-400">Idealized Self-Image:</p>
+                            <p>A neurotic person's attempt to solve inner conflict by constructing a flawless, imaginary version of themselves (the "neurotic pride system").</p>
+                        </div>
+                        <div class="detail-point">
+                            <p class="font-bold text-purple-400">The Tyranny of the Shoulds:</p>
+                            <p>Relentless, compulsive demands placed on the self by the idealized image (e.g., "I should be the most brilliant person in the room," "I must never make a mistake").</p>
+                        </div>
+                        <div class="detail-point">
+                            <p class="font-bold text-purple-400">Feminine Psychology & Womb Envy:</p>
+                            <p>Horney famously challenged Freud's "penis envy" with the concept of Womb Envy in men. She argued that men's impressive achievements in creative fields may be seen as compensations for their inability to bear children.</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Concept of Humanity</h3>
+                    <ul class="list-disc list-inside ml-4 text-gray-300 space-y-2">
+                        <li>Optimistic: Views humans as basically good and capable of growth and self-realization.</li>
+                        <li>Free Choice: People can change through self-awareness; they are not fully controlled by the past.</li>
+                        <li>Social: Personality is shaped mainly by culture and social relationships, contrasting with Freud's biological emphasis.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'fromm',
+                name: 'Erich Fromm',
+                theory: 'Humanistic Psychoanalysis',
+                content: `
+                    <h2 class="text-4xl section-title font-bold mb-6">Erich Fromm: Humanistic Psychoanalysis</h2>
+                    <p class="mb-4 text-gray-300">Fromm's theory is a blend of Freud and socio-political critique. He believed humans are "freaks of the universe" because they possess the capacity for reason but lack the strong instincts necessary to guide them, leading to loneliness and the human dilemma.</p>
 
-          <div class="mt-5 border-t border-gray-800 pt-4 flex items-center gap-3">
-            <button id="jung-summary-btn" class="px-3 py-2 rounded bg-amber-500 text-black text-sm font-semibold">Quick Summary</button>
-            <button id="jung-scenario-btn" class="px-3 py-2 rounded border border-amber-500 text-amber-300 text-sm">Modern Scenario</button>
-            <div id="jung-output" class="text-sm text-gray-300 ml-3"></div>
-          </div>
-        `
-      },
+                    <h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">The Five Existential Needs</h3>
+                    <p class="text-gray-300 mb-4">These fundamental needs arise from humans being separated from nature and are necessary for psychological health:</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="interactive-card p-4 rounded-md">
+                            <p class="font-bold text-amber-400">Relatedness:</p>
+                            <p class="text-sm text-gray-400">The need for union with others. It can be achieved through submission, power, or, healthily, through Productive Love.</p>
+                        </div>
+                        <div class="interactive-card p-4 rounded-md">
+                            <p class="font-bold text-amber-400">Transcendence:</p>
+                            <p class="text-sm text-gray-400">The need to rise above our animal nature and become creators (or, unhealthily, destroyers).</p>
+                        </div>
+                        <div class="interactive-card p-4 rounded-md">
+                            <p class="font-bold text-amber-400">Rootedness:</p>
+                            <p class="text-sm text-gray-400">The need to feel at home in the world. Healthily achieved through becoming active, loving members of the community.</p>
+                        </div>
+                        <div class="interactive-card p-4 rounded-md">
+                            <p class="font-bold text-amber-400">Sense of Identity:</p>
+                            <p class="text-sm text-gray-400">The need to be unique and distinct. Can be fulfilled by conforming to a group (unhealthy) or through genuine self-awareness (healthy).</p>
+                        </div>
+                        <div class="interactive-card p-4 rounded-md col-span-1 md:col-span-2">
+                            <p class="font-bold text-amber-400">Frame of Orientation:</p>
+                            <p class="text-sm text-gray-400">The need for a stable, consistent way of seeing the world—a philosophy or religion—to make sense of existence.</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Character Orientations and the Malignant Syndrome</h3>
+                    <div class="space-y-4 text-gray-300">
+                        <div class="detail-point">
+                            <p class="font-bold text-red-400">Nonproductive Orientations:</p>
+                            <p>Ways people relate to the world that fail to move toward genuine love and freedom (e.g., Receptive, Exploitative, Hoarding, Marketing).</p>
+                        </div>
+                        <div class="detail-point">
+                            <p class="font-bold text-green-400">Productive Orientation:</p>
+                            <p>The single healthy path, embodying genuine love and work as active, caring engagement with the world.</p>
+                        </div>
+                        <div class="detail-point">
+                            <p class="font-bold text-red-400">The Malignant Syndrome:</p>
+                            <p>A severe pathology characterized by a cluster of disorders, including Necrophilia (the love of death and the hatred of all humanity), Malignant Narcissism (extreme self-value and worthlessness of others), and Incestuous Symbiosis (extreme dependence on a primary figure).</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Concept of Humanity</h3>
+                    <ul class="list-disc list-inside ml-4 text-gray-300 space-y-2">
+                        <li>Free Choice: "Man is free to create himself." Emphasized the importance of freedom and responsibility.</li>
+                        <li>Optimism: Fromm viewed humans as basically good and capable of growth if their existential needs are met productively.</li>
+                        <li>Teleology: Human action is purposeful and driven by value-oriented goals.</li>
+                        <li>Social: Society and culture shape character, and all people share basic existential needs.</li>
+                    </ul>
+                `
+            }
+        ];
+        
+        const contentArea = document.getElementById('theory-content');
+        const tocMenu = document.getElementById('toc-menu');
 
-      {
-        id: "adler",
-        title: "Alfred Adler — Individual Psychology",
-        short: "Striving for superiority/competence, social interest, and a unique 'style of life' shaped by early goals and family context.",
-        content: `
-          <h2 style="color:var(--gold)" class="text-xl font-semibold">Alfred Adler</h2>
-          <p class="text-gray-300 mt-2">Core idea: people are motivated to overcome feelings of inferiority and to pursue goals; healthy development involves social interest (Gemeinschaftsgefühl) and cooperative striving.</p>
+        // Function to render the TOC menu
+        function renderTOC() {
+            tocMenu.innerHTML = '';
+            theories.forEach(theory => {
+                const item = document.createElement('div');
+                item.className = 'toc-item p-3 rounded-lg text-lg';
+                item.id = `toc-${theory.id}`;
+                // Set the onclick handler to call the loadTheory function
+                item.onclick = () => loadTheory(theory.id);
+                item.innerHTML = `<span class="font-bold">${theory.name}</span> <br> <span class="text-sm text-gray-500">${theory.theory}</span>`;
+                tocMenu.appendChild(item);
+            });
+        }
 
-          <h3 class="mt-4 font-semibold">Key constructs</h3>
-          <div class="mt-2">
-            <div class="detail"><strong>Inferiority & compensation:</strong> normal motivating force; overcompensation leads to superiority complexes.</div>
-            <div class="detail"><strong>Style of life:</strong> a consistent, goal-directed pattern formed in childhood.</div>
-            <div class="detail"><strong>Fictional finalism:</strong> imagined future goals direct present behavior.</div>
-            <div class="detail"><strong>Social interest:</strong> cooperation and contribution as markers of mental health.</div>
-          </div>
-
-          <h3 class="mt-4 font-semibold">Development & therapy</h3>
-          <p class="text-gray-300 mt-2">Family constellation, birth order, and early experiences shape goals and style of life. Therapy focuses on encouragement, goal clarification, and fostering social interest.</p>
-
-          <h3 class="mt-4 font-semibold">Implications</h3>
-          <ul class="text-gray-300 mt-2 ml-4 list-disc">
-            <li>Emphasizes responsibility, creativity, and future orientation.</li>
-            <li>Practical for counseling and education (encouragement techniques).</li>
-            <li>Highlights social connectedness as resilience.</li>
-          </ul>
-
-          <div class="mt-5 border-t border-gray-800 pt-4 flex items-center gap-3">
-            <button id="adler-summary-btn" class="px-3 py-2 rounded bg-amber-500 text-black text-sm font-semibold">Quick Summary</button>
-            <button id="adler-scenario-btn" class="px-3 py-2 rounded border border-amber-500 text-amber-300 text-sm">Modern Scenario</button>
-            <div id="adler-output" class="text-sm text-gray-300 ml-3"></div>
-          </div>
-        `
-      },
-
-      {
-        id: "horney",
-        title: "Karen Horney — Psychoanalytic Social Theory",
-        short: "Neurosis rooted in basic anxiety from interpersonal/cultural conditions; three neurotic trends: toward, against, away.",
-        content: `
-          <h2 style="color:var(--gold)" class="text-xl font-semibold">Karen Horney</h2>
-          <p class="text-gray-300 mt-2">Core idea: unmet early needs and cultural pressures produce basic anxiety; people adopt coping trends—moving toward (compliant), moving against (aggressive), or moving away (detached).</p>
-
-          <h3 class="mt-4 font-semibold">Key constructs</h3>
-          <div class="mt-2">
-            <div class="detail"><strong>Basic anxiety:</strong> feeling isolated and helpless in a potentially hostile world.</div>
-            <div class="detail"><strong>Neurotic trends:</strong> moving toward (seeking approval), moving against (seeking power), moving away (withdrawal).</div>
-            <div class="detail"><strong>Real vs idealized self:</strong> neurosis involves the tyranny of "shoulds" and an inflated idealized self.</div>
-          </div>
-
-          <h3 class="mt-4 font-semibold">Development & therapy</h3>
-          <p class="text-gray-300 mt-2">Parental neglect, indifference, or overprotection contribute to basic anxiety. Therapy emphasizes realistic self-image, self-analysis, and improved interpersonal functioning.</p>
-
-          <h3 class="mt-4 font-semibold">Implications</h3>
-          <ul class="text-gray-300 mt-2 ml-4 list-disc">
-            <li>Centers culture, attachment, and gendered expectations in personality formation.</li>
-            <li>Useful for understanding perfectionism, dependency, and detachment.</li>
-            <li>Emphasizes conscious change and practical strategies in therapy.</li>
-          </ul>
-
-          <div class="mt-5 border-t border-gray-800 pt-4 flex items-center gap-3">
-            <button id="horney-summary-btn" class="px-3 py-2 rounded bg-amber-500 text-black text-sm font-semibold">Quick Summary</button>
-            <button id="horney-scenario-btn" class="px-3 py-2 rounded border border-amber-500 text-amber-300 text-sm">Modern Scenario</button>
-            <div id="horney-output" class="text-sm text-gray-300 ml-3"></div>
-          </div>
-        `
-      },
-
-      {
-        id: "fromm",
-        title: "Erich Fromm — Humanistic Psychoanalysis",
-        short: "Social conditions shape character; focus on human needs (relatedness, transcendence, rootedness, identity, orientation) and productive love/work.",
-        content: `
-          <h2 style="color:var(--gold)" class="text-xl font-semibold">Erich Fromm</h2>
-          <p class="text-gray-300 mt-2">Core idea: social and cultural factors shape character; people face a dilemma of freedom vs belonging. Healthy life is productive: meaningful work, authentic love, and solidarity.</p>
-
-          <h3 class="mt-4 font-semibold">Key constructs</h3>
-          <div class="mt-2">
-            <div class="detail"><strong>Basic human needs:</strong> relatedness, transcendence, rootedness, identity, frame of orientation.</div>
-            <div class="detail"><strong>Modes of relatedness:</strong> productive (care, responsibility) vs unproductive (submission, exploitation, marketing orientation).</div>
-            <div class="detail"><strong>Freedom & alienation:</strong> modern freedom can lead to isolation; productive orientation restores meaning.</div>
-          </div>
-
-          <h3 class="mt-4 font-semibold">Development & therapy</h3>
-          <p class="text-gray-300 mt-2">Therapy promotes productive freedom, meaningful activity, and relational authenticity instead of conformity or escape mechanisms.</p>
-
-          <h3 class="mt-4 font-semibold">Implications</h3>
-          <ul class="text-gray-300 mt-2 ml-4 list-disc">
-            <li>Bridges individual psychology with social critique.</li>
-            <li>Emphasizes love, work, and ethical responsibility in mental health.</li>
-            <li>Useful for sociocultural analyses and community interventions.</li>
-          </ul>
-
-          <div class="mt-5 border-t border-gray-800 pt-4 flex items-center gap-3">
-            <button id="fromm-summary-btn" class="px-3 py-2 rounded bg-amber-500 text-black text-sm font-semibold">Quick Summary</button>
-            <button id="fromm-scenario-btn" class="px-3 py-2 rounded border border-amber-500 text-amber-300 text-sm">Modern Scenario</button>
-            <div id="fromm-output" class="text-sm text-gray-300 ml-3"></div>
-          </div>
-        `
-      }
-    ];
-
-    // -------------------------
-    // UI: build TOC, show content, keyboard navigation
-    // -------------------------
-    const tocEl = document.getElementById('toc');
-    const contentEl = document.getElementById('content');
-
-    function buildTOC(){
-      chapters.forEach((c, idx) => {
-        const item = document.createElement('div');
-        item.className = 'toc-item';
-        item.id = 'toc-' + c.id;
-        item.innerHTML = `
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="font-semibold text-sm">${c.title.split('—')[0].trim()}</div>
-              <div class="text-xs text-gray-400 mt-0.5">${c.title.split('—')[1]?.trim() || ''}</div>
-            </div>
-            <div class="text-xs text-gray-500 ml-4">${idx+1}</div>
-          </div>
-        `;
-        item.addEventListener('click', () => showChapter(c.id));
-        tocEl.appendChild(item);
-      });
-    }
-
-    function setActive(id){
-      chapters.forEach(c => {
-        const n = document.getElementById('toc-' + c.id);
-        if (!n) return;
-        if (c.id === id) n.cla
+        // Function to load and display the selected theory content
+        function loadTheory(id) {
+            const theory = theories.find(t => t.id === id);
+            if (theory) {
+                // The content is displayed directly without the AI block
+                contentArea.innerHTML = theory.content;
+                
+                // Update TOC active state
+                document.querySelectorAll('.toc-item').forEach(item => {
+                    item.classList.remove('active-theory', 'text-yellow-200');
+                    item.classList.add('text-gray-300');
+                });
+                const activeItem = document.getElementById(`toc-${id}`);
+                activeItem.classList.add('active-theory', 'text-yellow-200');
+                activeItem.classList.remove('text-gray-300');
+                
+                // Scroll to top of content
+                contentArea.scrollTop = 0;
+            }
+        }
+        
+        // Initialize the E-Magazine on load
+        window.onload = () => {
+            renderTOC();
+            // Load Freud's content by default for a good starting experience
+            loadTheory('freud'); 
+        };
+    </script>
+</body>
+</html>
